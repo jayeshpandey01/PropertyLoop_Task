@@ -1,25 +1,68 @@
 # Portfolio Analytics Chat Application
 
-A modern, full-stack AI-powered portfolio analytics platform that combines a React/Next.js frontend with a FastAPI backend featuring RAG (Retrieval-Augmented Generation) capabilities. Ask natural language questions about your portfolio data and receive beautifully formatted, data-driven insights.
+<div align="center">
+  <h3>🤖 AI-Powered Portfolio Analytics Platform</h3>
+  <p>A modern, full-stack application combining React/Next.js frontend with FastAPI backend featuring RAG (Retrieval-Augmented Generation) capabilities</p>
+  
+  [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+  [![React](https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react)](https://reactjs.org/)
+  [![FastAPI](https://img.shields.io/badge/FastAPI-0.104.1-green?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com/)
+  [![Python](https://img.shields.io/badge/Python-3.8+-yellow?style=flat-square&logo=python)](https://python.org/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)](https://typescriptlang.org/)
+</div>
+
+---
+
+## 📋 Table of Contents
+
+- [📸 Demo](#-demo)
+- [🎯 Overview](#-overview)
+- [✨ Key Features](#-key-features)
+- [🏗️ Architecture](#️-architecture)
+- [📋 Project Structure](#-project-structure)
+- [🚀 Getting Started](#-getting-started)
+- [📊 Data Format](#-data-format)
+- [🔌 API Endpoints](#-api-endpoints)
+- [💡 Example Queries](#-example-queries)
+- [🔧 Configuration](#-configuration)
+- [🐛 Troubleshooting](#-troubleshooting)
+- [📚 Technologies Used](#-technologies-used)
+
+---
 
 ## 📸 Demo
 
 ### Application Screenshot
-![Portfolio Analytics Chat Interface](docs/media/app-screenshot.png)
+<div align="center">
+  <img src="docs/media/app-screenshot.png" alt="Portfolio Analytics Chat Interface" width="800"/>
+</div>
 
-### Video Demo
-https://github.com/user-attachments/assets/demo-video.mp4
+### 🎥 Video Demo
+<div align="center">
+  
+  **[📹 Watch Demo Video](docs/media/demo-video.mp4)**
+  
+  *Click the link above to download and view the full demo video*
+</div>
 
 > **Note**: The video demonstrates the full functionality of the portfolio analytics chat interface, including natural language queries, real-time responses, and data visualization.
 
 ## 🎯 Overview
 
-This application enables portfolio managers and investors to interact with their portfolio data through a conversational AI interface. The system analyzes holdings and trades data from CSV files, providing intelligent responses to complex portfolio queries using a combination of:
+This application enables portfolio managers and investors to interact with their portfolio data through a conversational AI interface. Ask natural language questions about your portfolio data and receive beautifully formatted, data-driven insights.
 
-- **Semantic Search**: Sentence transformers for document embeddings
-- **Vector Database**: FAISS for fast similarity search
-- **Large Language Model**: Llama-2-7b-chat-hf for natural language generation
-- **Direct Analytics**: Pandas-based aggregations for precise calculations
+The system analyzes holdings and trades data from CSV files, providing intelligent responses to complex portfolio queries using a combination of:
+
+<table>
+<tr>
+<td align="center"><strong>🔍 Semantic Search</strong><br/>Sentence transformers for document embeddings</td>
+<td align="center"><strong>🗄️ Vector Database</strong><br/>FAISS for fast similarity search</td>
+</tr>
+<tr>
+<td align="center"><strong>🤖 Large Language Model</strong><br/>Llama-2-7b-chat-hf for natural language generation</td>
+<td align="center"><strong>📊 Direct Analytics</strong><br/>Pandas-based aggregations for precise calculations</td>
+</tr>
+</table>
 
 ## ✨ Key Features
 
@@ -54,15 +97,20 @@ This application enables portfolio managers and investors to interact with their
 ## 🏗️ Architecture
 
 ### Frontend Stack
+<div align="center">
+
+```mermaid
+graph TD
+    A[Next.js 16] --> B[React 19]
+    B --> C[TypeScript]
+    C --> D[Tailwind CSS]
+    D --> E[Radix UI Components]
+    E --> F[React Hook Form]
+    F --> G[Zod Validation]
+    G --> H[Recharts]
 ```
-Next.js 16 (React 19)
-├── TypeScript
-├── Tailwind CSS
-├── Radix UI Components
-├── React Hook Form
-├── Zod (validation)
-└── Recharts (data visualization)
-```
+
+</div>
 
 **Key Frontend Components:**
 - `app/page.tsx` - Main chatbot interface
@@ -71,15 +119,19 @@ Next.js 16 (React 19)
 - `types/chat.ts` - TypeScript interfaces for chat data
 
 ### Backend Stack
+<div align="center">
+
+```mermaid
+graph TD
+    A[FastAPI 0.104.1] --> B[Python 3.x]
+    B --> C[Sentence Transformers]
+    C --> D[Llama-2-7b-chat-hf]
+    D --> E[FAISS Vector Store]
+    E --> F[Pandas]
+    F --> G[Uvicorn ASGI Server]
 ```
-FastAPI 0.104.1
-├── Python 3.x
-├── Sentence Transformers (embeddings)
-├── Llama-2-7b-chat-hf (LLM)
-├── FAISS (vector store)
-├── Pandas (data processing)
-└── Uvicorn (ASGI server)
-```
+
+</div>
 
 **Key Backend Modules:**
 - `backend/app/main.py` - FastAPI application and endpoints
@@ -88,27 +140,27 @@ FastAPI 0.104.1
 - `backend/app/schemas.py` - Pydantic models for request/response
 
 ### Data Flow
+<div align="center">
+
+```mermaid
+flowchart TD
+    A[User Query] --> B[Frontend Next.js]
+    B --> C[API Request HTTP POST]
+    C --> D[Backend FastAPI]
+    D --> E{Query Type?}
+    E -->|Aggregation| F[Direct Pandas Computation]
+    E -->|RAG| G[RAG Pipeline]
+    G --> H[Embed Query Sentence Transformers]
+    H --> I[Search FAISS Index]
+    I --> J[Retrieve Top-K Documents]
+    J --> K[Generate Answer Llama-2]
+    F --> L[API Response JSON]
+    K --> L
+    L --> M[Frontend Display]
+    M --> N[Formatted Answer + Sources]
 ```
-User Query
-    ↓
-Frontend (Next.js)
-    ↓
-API Request (HTTP POST)
-    ↓
-Backend (FastAPI)
-    ├─→ Check for Aggregation Query
-    │   └─→ Direct Pandas Computation
-    └─→ RAG Pipeline
-        ├─→ Embed Query (Sentence Transformers)
-        ├─→ Search FAISS Index
-        ├─→ Retrieve Top-K Documents
-        └─→ Generate Answer (Llama-2)
-    ↓
-API Response (JSON)
-    ↓
-Frontend Display
-    └─→ Formatted Answer + Sources
-```
+
+</div>
 
 ## 📋 Project Structure
 
@@ -162,12 +214,21 @@ Frontend Display
 ## 🚀 Getting Started
 
 ### Prerequisites
-- **Node.js** 18+ (for frontend)
-- **Python** 3.8+ (for backend)
-- **Hugging Face Account** (for Llama-2 model access)
-- **Git** (for version control)
+<div align="center">
 
-### Frontend Setup
+| Requirement | Version | Purpose |
+|-------------|---------|---------|
+| **Node.js** | 18+ | Frontend development |
+| **Python** | 3.8+ | Backend development |
+| **Hugging Face Account** | - | Llama-2 model access |
+| **Git** | - | Version control |
+
+</div>
+
+### 🎯 Quick Start
+
+<details>
+<summary><strong>📱 Frontend Setup</strong></summary>
 
 1. **Install dependencies:**
    ```bash
@@ -183,7 +244,10 @@ Frontend Display
    - Open http://localhost:3000 in your browser
    - You should see the Portfolio Analytics Chat interface
 
-### Backend Setup
+</details>
+
+<details>
+<summary><strong>🔧 Backend Setup</strong></summary>
 
 1. **Navigate to backend directory:**
    ```bash
@@ -211,7 +275,7 @@ Frontend Display
    - Create a new token with "Read" permissions
    - Request access to `meta-llama/Llama-2-7b-chat-hf` model
    - Add your token to `.env`:
-     ```
+     ```bash
      HUGGINGFACE_TOKEN=your_token_here
      ```
 
@@ -229,7 +293,12 @@ Frontend Display
    - Check http://localhost:8000/docs for API documentation
    - Check http://localhost:8000/health for health status
 
-### Full Stack Startup
+</details>
+
+### 🚀 Full Stack Startup
+
+<details>
+<summary><strong>Complete Setup Commands</strong></summary>
 
 **Terminal 1 - Backend:**
 ```bash
@@ -248,9 +317,11 @@ npm run dev
 ```
 
 **Access the application:**
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000
-- API Docs: http://localhost:8000/docs
+- 🌐 Frontend: http://localhost:3000
+- 🔧 Backend API: http://localhost:8000
+- 📚 API Docs: http://localhost:8000/docs
+
+</details>
 
 ## 📊 Data Format
 
@@ -487,5 +558,3 @@ For issues or questions:
 
 ---
 
-**Happy analyzing! 📊**#   P r o p e r t y L o o p _ T a s k  
- 
